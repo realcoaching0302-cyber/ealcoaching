@@ -214,6 +214,8 @@
   .review { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; }
   .review blockquote { margin: 0; font-size: 15px; color: var(--navy); font-weight: 600; line-height: 1.6; }
   .review figcaption { margin-top: 7px; font-size: 12px; font-weight: 800; color: var(--orange-600); }
+  .review.lead { grid-column: 1 / -1; }
+  .review.lead blockquote { font-size: 16.5px; }
   @media (max-width: 900px) { .steps6 { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 640px) {
     .curr { gap: 8px; margin-top: 13px; }
@@ -236,6 +238,7 @@
     .review { padding: 10px; border-radius: 11px; }
     .review blockquote { font-size: 11.5px; line-height: 1.5; }
     .review figcaption { margin-top: 5px; font-size: 9.5px; line-height: 1.35; }
+    .review.lead blockquote { font-size: 12.5px; }
   }
 
   /* ---------------- schedule timeline ---------------- */
@@ -668,23 +671,27 @@
 
       <div class="photos reveal">
         <figure>
-          <img src="assets/photo_classroom.jpg" alt="리얼코칭 강의 현장에서 김애진 원장이 마이크를 들고 참가자들과 함께하는 모습" loading="lazy" />
-          <figcaption>리얼코칭 강의 현장</figcaption>
+          <img src="assets/photo_groupcoaching_1.jpg" alt="동부여성발전센터 직훈 과정에서 참가자들이 조별로 워크시트를 작성하며 그룹 실습에 참여하는 모습" loading="lazy" />
+          <figcaption>동부여성발전센터 직훈과정 · 그룹 실습</figcaption>
         </figure>
         <figure>
-          <img src="assets/photo_workshop.jpg" alt="리얼코칭 워크숍에서 조별로 토의하는 참가자들" loading="lazy" />
-          <figcaption>리얼코칭 워크숍 · 조별 실습</figcaption>
+          <img src="assets/photo_groupcoaching_2.jpg" alt="리얼코칭 CARE 리더십 그룹코칭 현장에서 코치와 참가자들이 화면을 보며 함께하는 모습" loading="lazy" />
+          <figcaption>CARE 리더십 그룹코칭 현장</figcaption>
         </figure>
       </div>
 
       <div class="reviews reveal">
-        <figure class="review">
-          <blockquote>“삶의 과거 현재 미래를 돌아보니 길이 저절로 찾아지고, 당장 내년에 무엇부터 할지 손에 잡혔습니다.”</blockquote>
-          <figcaption>노유진 님 · 2026 온나제주 리트릿 참여 후기</figcaption>
+        <figure class="review lead">
+          <blockquote>“이 과정이 새로운 나를 만나게 해 주고, 앞으로 10년을 살아갈 힘을 얻었다.”</blockquote>
+          <figcaption>동부여성발전센터(동부새일) 직훈 ‘조직성과 코칭 양성 과정’ 수료생 · 2026.09</figcaption>
         </figure>
         <figure class="review">
-          <blockquote>“온나제주를 통해 제 안의 가능성을 다시 발견하고, 막연했던 미래에 더 구체적인 방향을 그릴 수 있었습니다.”</blockquote>
-          <figcaption>김연정 님 · 2026 온나제주 리트릿 참여 후기</figcaption>
+          <blockquote>“5년 후 코치 프로필 작성으로, 코치로서의 가능성을 구체적으로 탐색했습니다.”</blockquote>
+          <figcaption>동부새일 직훈 수료생 · 1:1 코칭</figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote>“미뤄왔던 것을 알게 되어 목표가 더 명확해졌고, 지금 일이 나에게 맞는구나를 느꼈습니다.”</blockquote>
+          <figcaption>서부새일 그룹코칭 참여자 · 2026.12</figcaption>
         </figure>
       </div>
     </div>
