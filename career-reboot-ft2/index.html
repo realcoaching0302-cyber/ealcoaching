@@ -1610,6 +1610,11 @@
             <span class="hint">별도로 안내 코드를 받으신 분만 입력해 주세요. 접수 확인 시 적용됩니다.</span>
           </div>
           <div class="field2 full">
+            <label for="a-creatorCode">추천·정산 코드 <span class="opt">(선택)</span></label>
+            <input type="text" id="a-creatorCode" name="creatorCode" autocomplete="off" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="제휴 채널에서 안내받은 코드" />
+            <span class="hint">제휴 채널 안내를 받으신 분만 입력 (할인 코드 아님 · 수강료 동일)</span>
+          </div>
+          <div class="field2 full">
             <span class="lab">결제 방법 <span class="req">*</span></span>
             <div class="radio-row" id="a-payRow">
               <label><input type="radio" name="paymentMethod" value="무통장 입금" checked /> 무통장 입금</label>
@@ -1647,7 +1652,7 @@
           <details class="more" id="aPrivacyDetail">
             <summary>개인정보 수집·이용 안내</summary>
             <ul>
-              <li><b>수집 항목</b> — 이름, 소속/직무, 이메일, 휴대폰, 참여 유형, 보유 자격, 별도 안내 코드(입력 시), 결제 방법, 세금계산서·현금영수증 발행 정보</li>
+              <li><b>수집 항목</b> — 이름, 소속/직무, 이메일, 휴대폰, 참여 유형, 보유 자격, 별도 안내 코드(입력 시), 추천·정산 코드(입력 시), 결제 방법, 세금계산서·현금영수증 발행 정보</li>
               <li><b>수집·이용 목적</b> — 과정 신청 접수, 입금 확인, 수강 확정 및 과정 운영 안내(일정·장소·과제), 환불 처리</li>
               <li><b>보유·이용 기간</b> — 과정 종료 후 1년 (관련 법령상 보관 의무가 있는 경우 해당 기간)</li>
               <li><b>동의 거부 권리</b> — 동의하지 않을 수 있으나, 이 경우 신청이 제한됩니다.</li>
@@ -2055,6 +2060,7 @@ const EARLYBIRD_END = new Date("2027-01-11T23:59:59+09:00");
       vat: early ? 368182 : 409091,
       total: early ? 4050000 : 4500000,
       specialCode: $("a-specialCode") ? $("a-specialCode").value.trim() : "",
+      creatorCode: $("a-creatorCode") ? $("a-creatorCode").value.trim().toUpperCase() : "",
       paymentMethod: currentPayment(),
       invoiceType: invoiceType,
       bizInfo: invoiceType === "세금계산서 발행" ? $("a-biz").value.trim() : "",
@@ -2082,6 +2088,7 @@ const EARLYBIRD_END = new Date("2027-01-11T23:59:59+09:00");
     ];
     if (p.invoiceType === "세금계산서 발행") rows.push(["상호 / 사업자번호", p.bizInfo]);
     if (p.invoiceType === "현금영수증 발행") rows.push(["현금영수증 정보", p.cashReceiptInfo]);
+    if (p.creatorCode) rows.push(["추천·정산 코드", p.creatorCode + (p.creatorChannel ? " — " + p.creatorChannel : "") + " (수강료 할인 없음)"]);
     return rows;
   }
 
@@ -2128,13 +2135,18 @@ const EARLYBIRD_END = new Date("2027-01-11T23:59:59+09:00");
       }
     }
 
-    // 서버가 판정한 금액·구분(별도 코드 할인 적용 포함)을 완료 화면에 우선 표시
+    // 서버가 판정한 금액·구분(별도 코드 할인 적용 포함)과 추천·정산 코드를 완료 화면에 우선 표시
     if (serverData) {
       if (serverData.plan) payload.plan = serverData.plan;
       if (serverData.planLabel) payload.planLabel = serverData.planLabel;
       if (serverData.total !== undefined && serverData.total !== null && serverData.total !== "" && !isNaN(Number(serverData.total))) payload.total = Number(serverData.total);
       if (serverData.supply !== undefined && serverData.supply !== null && !isNaN(Number(serverData.supply))) payload.supply = Number(serverData.supply);
       if (serverData.vat !== undefined && serverData.vat !== null && !isNaN(Number(serverData.vat))) payload.vat = Number(serverData.vat);
+      if (serverData.creatorCode) {
+        payload.creatorCode = serverData.creatorCode;
+        if (serverData.creatorChannel) payload.creatorChannel = serverData.creatorChannel;
+        if (serverData.creatorFromSpecial) payload.creatorFromSpecial = true;
+      }
     }
 
     saveLocal({ recno: recno, type: "apply", viaServer: viaServer, payload: payload, savedAt: new Date().toISOString() });
@@ -2148,6 +2160,10 @@ const EARLYBIRD_END = new Date("2027-01-11T23:59:59+09:00");
         $("a-successMsg").innerHTML = "입력하신 이메일로 <b>접수 확인 안내</b>와 <b>입금 안내</b>를 보내드렸습니다.<br />입금 계좌: (주)리얼그로스 · 국민은행 392801-04-281479";
       }
       notice.hidden = true;
+      if (serverData && serverData.creatorFromSpecial && serverData.creatorCode) {
+        notice.hidden = false;
+        notice.innerHTML = "‘별도 안내 코드’ 칸에 입력하신 <b>" + esc(serverData.creatorCode) + "</b> 는 <b>추천·정산 코드</b>로 확인되었습니다. 수강 할인 코드가 아니므로 수강료는 그대로입니다.";
+      }
     } else {
       $("a-successMsg").innerHTML = "FT 2기 과정 접수 내용이 <b>브라우저에 임시 저장</b>되었습니다.";
       notice.hidden = false;
